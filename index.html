@@ -9,19 +9,19 @@
 <style>
 :root{--bg:#F7F5EE;--card:#FFFFFF;--ink:#15171C;--sub:#5A6070;--green:#16A34A;--mint:#E3F8EC;--line:#E4E0D6;--tint:#F3F0E9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Noto Sans JP","Noto Sans TC","Noto Sans","Segoe UI",Roboto,sans-serif;line-height:1.7;font-size:16px}
 header{position:sticky;top:0;background:rgba(247,245,238,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:10}
-.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar{max-width:820px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.5px}
 .logo{width:34px;height:34px;border-radius:9px;background:#1E2636;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:18px;flex-shrink:0}
 .logo span{color:#22C55E}
-.langs{display:flex;gap:6px;flex-shrink:0}
-.langs button{border:1.5px solid #BFE9CF;background:#fff;color:#0E7A38;font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px;cursor:pointer}
+.langs{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:100%}
+.langs button{border:1.5px solid #BFE9CF;background:#fff;color:#0E7A38;font-weight:700;font-size:13px;padding:6px 11px;border-radius:999px;cursor:pointer}
 .langs button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
 main{max-width:820px;margin:0 auto;padding:28px 20px 60px}
 .card{background:var(--card);border-radius:20px;padding:28px 26px;box-shadow:0 10px 30px rgba(20,25,40,.08)}
 article[lang="ko"]{word-break:keep-all;overflow-wrap:break-word}
-article[lang="en"]{overflow-wrap:break-word}
+article[lang="en"],article[lang="ja"],article[lang="zh-TW"],article[lang="vi"],article[lang="es"],article[lang="de"],article[lang="pt"]{overflow-wrap:break-word}
 h1{font-size:28px;line-height:1.3;margin:0 0 6px;letter-spacing:-.5px}
 .meta{color:var(--sub);font-size:14px;margin:0 0 18px;overflow-wrap:break-word}
 .meta code{overflow-wrap:anywhere}
@@ -46,6 +46,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   body{font-size:15px}
   h1{font-size:24px}
   .card{padding:22px 18px;border-radius:16px}
+  .langs button{font-size:12px;padding:6px 10px}
   table,tbody,tr,td{display:block;width:100%}
   thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
   tr{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px}
@@ -57,7 +58,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 </style>
 <noscript>
 <style>
-#doc-en[hidden]{display:block!important;margin-top:24px}
+article[hidden]{display:block!important;margin-top:28px}
 .langs{display:none!important}
 </style>
 </noscript>
@@ -69,6 +70,12 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
     <div class="langs" role="group" aria-label="Language">
       <button type="button" id="btn-ko" aria-pressed="true" aria-controls="doc-ko" onclick="setLang('ko')">한국어</button>
       <button type="button" id="btn-en" aria-pressed="false" aria-controls="doc-en" onclick="setLang('en')">English</button>
+      <button type="button" id="btn-ja" aria-pressed="false" aria-controls="doc-ja" onclick="setLang('ja')">日本語</button>
+      <button type="button" id="btn-zh-TW" aria-pressed="false" aria-controls="doc-zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+      <button type="button" id="btn-vi" aria-pressed="false" aria-controls="doc-vi" onclick="setLang('vi')">Tiếng Việt</button>
+      <button type="button" id="btn-es" aria-pressed="false" aria-controls="doc-es" onclick="setLang('es')">Español</button>
+      <button type="button" id="btn-de" aria-pressed="false" aria-controls="doc-de" onclick="setLang('de')">Deutsch</button>
+      <button type="button" id="btn-pt" aria-pressed="false" aria-controls="doc-pt" onclick="setLang('pt')">Português</button>
     </div>
   </div>
 </header>
@@ -77,7 +84,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== 한국어 ===================== -->
 <article class="card" id="doc-ko" lang="ko">
   <h1>Mofulo 개인정보처리방침</h1>
-  <p class="meta">시행일: 2026년 12월 26일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 식별자: <code>com.tuktakstudio.mofulo</code></p>
+  <p class="meta">최종 업데이트: 2026년 12월 30일 · 개발자: 툭탁 스튜디오 (TUKTAK STUDIO) · 앱 식별자: <code>com.tuktakstudio.mofulo</code></p>
 
   <div class="summary">
     <strong>요약</strong>
@@ -154,7 +161,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   <p>모든 앱 데이터는 이용자의 기기에만 보관됩니다. 이용자는 앱 안에서 반려동물, 기록, 사진, 일정을 수정·삭제하거나, 앱을 삭제하여 기기 내 데이터를 삭제할 수 있습니다. 개발자가 별도로 보관하는 이용자 데이터는 없습니다.</p>
 
   <h2>10. 방침의 변경</h2>
-  <p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 시행일을 게시합니다. 중요한 변경이 있을 때는 앱 또는 스토어 페이지를 통해서도 안내할 수 있습니다.</p>
+  <p>본 방침이 변경되는 경우 이 페이지에 변경 내용과 최종 업데이트 날짜를 게시합니다. 중요한 변경이 있을 때는 앱 또는 스토어 페이지를 통해서도 안내할 수 있습니다.</p>
 
   <h2>11. 문의</h2>
   <p>개인정보처리방침에 관한 문의는 아래로 연락해 주세요.</p>
@@ -168,7 +175,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
 <!-- ===================== English ===================== -->
 <article class="card" id="doc-en" lang="en" hidden>
   <h1>Mofulo Privacy Policy</h1>
-  <p class="meta">Effective date: December 26, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · App ID: <code>com.tuktakstudio.mofulo</code></p>
+  <p class="meta">Last updated: December 30, 2026 · Developer: TUKTAK STUDIO (툭탁 스튜디오) · App ID: <code>com.tuktakstudio.mofulo</code></p>
 
   <div class="summary">
     <strong>Summary</strong>
@@ -245,7 +252,7 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   <p>All app data stays on your device. You can edit or delete pets, records, photos, and schedules within the App, or uninstall the App to remove its local data. The Developer holds no separate copy of your data.</p>
 
   <h2>10. Changes to This Policy</h2>
-  <p>If this policy changes, the updated text and effective date will be posted on this page. Significant changes may also be announced in the App or on the store listing.</p>
+  <p>If this policy changes, the updated text and last-updated date will be posted on this page. Significant changes may also be announced in the App or on the store listing.</p>
 
   <h2>11. Contact</h2>
   <p>For questions about this privacy policy, please contact:</p>
@@ -256,38 +263,620 @@ footer{max-width:820px;margin:0 auto;padding:0 20px 40px;color:var(--sub);font-s
   </ul>
 </article>
 
+<!-- ===================== 日本語 ===================== -->
+<article class="card" id="doc-ja" lang="ja" hidden>
+  <h1>Mofulo プライバシーポリシー</h1>
+  <p class="meta">最終更新日: 2026年12月30日 · 開発者: TUKTAK STUDIO · アプリID: <code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>概要</strong>
+    <ul>
+      <li>Mofuloは会員登録やログインが不要で、開発者は利用者の個人情報やペット情報を収集しません。</li>
+      <li>ペットのプロフィール、健康記録、写真、ケア予定、投薬記録、動物病院の受診記録は利用者の端末内にのみ保存され、開発者のサーバーには送信されません。</li>
+      <li>広告SDKや分析（アナリティクス）・トラッキングツールは使用せず、アプリ内購入の確認・復元のときだけApp StoreまたはGoogle Playと通信します。</li>
+    </ul>
+  </div>
+
+  <h2>1. 適用範囲</h2>
+  <p>本ポリシーは、TUKTAK STUDIO（以下「開発者」）がApp StoreおよびGoogle Playを通じて提供するiOS・AndroidアプリMofulo（以下「アプリ」）に適用されます。</p>
+
+  <h2>2. 端末内（ローカル）保存</h2>
+  <ul>
+    <li>利用者が入力したペットのプロフィール（名前、品種、写真など）、健康・ケア記録（体重、ワクチン接種、駆虫、フィラリア予防、投薬、健康診断など）、添付写真、ケア予定、動物病院の受診記録は、利用者の端末内ストレージにのみ保存されます。</li>
+    <li>開発者は利用者データを保存または処理する独自サーバーを運用していません。アプリはペット情報、健康記録、写真、予定、動物病院の受診記録を開発者や第三者のサーバーへ送信しません。</li>
+    <li>アプリはアカウント作成やログインを求めず、氏名・メールアドレス・電話番号などの個人情報を収集しません。</li>
+    <li>アプリ内購入の確認・復元のときだけApp StoreまたはGoogle Playと通信します。</li>
+    <li>アプリを削除すると、端末に保存されたアプリデータも削除されます。必要なデータは削除前にZIPバックアップで保管してください。</li>
+  </ul>
+
+  <h2>3. 広告およびトラッキングなし</h2>
+  <p>アプリに広告SDKは含まれておらず、利用状況の分析（アナリティクス）やトラッキングツールも使用しません。</p>
+
+  <h2>4. 権限および端末内でのデータ処理</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">項目</th><th scope="col">処理方法</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>カメラおよび写真<br>iOSのカメラ・写真ライブラリ<br>Androidのシステム写真選択ツール</td>
+        <td>利用者がペットのプロフィールや健康記録に写真を添付するときだけ使用します。選択した写真のコピーはアプリの端末内ストレージにのみ保管され、外部サーバーにはアップロードされません。iOSでは、カメラ撮影または写真ライブラリから選んだ写真を取り込むために、該当する権限を求めることがあります。Androidではシステムの写真選択ツールを使用し、写真ライブラリ全体へのアクセス権限は求めません。</td>
+      </tr>
+      <tr>
+        <td>通知<br>iOSの通知<br>Android <code>POST_NOTIFICATIONS</code>、<code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>利用者が設定したワクチン接種・駆虫・フィラリア予防などのケア予定と投薬時刻の通知を、指定した時刻に端末から送るためだけに使用します。通知は端末内で予約・表示され、外部のプッシュサーバーは使用しません。</td>
+      </tr>
+      <tr>
+        <td>再起動後の実行<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Androidのみ該当します。端末を再起動したあと、利用者が設定したケア予定・投薬の通知を再度予約するために使用します。</td>
+      </tr>
+      <tr>
+        <td>バイブレーション<br><code>VIBRATE</code></td>
+        <td>Androidのみ該当します。通知が届いたときに振動させるために使用します。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">このほか、App StoreまたはGoogle Playでの購入確認・復元に必要な基本的なネットワーク・決済機能が、ストアの決済ライブラリを通じて使用されます。Androidでは決済権限（<code>com.android.vending.BILLING</code>）およびネットワーク権限（<code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>）が含まれます。</p>
+
+  <h2>5. PDFの書き出しおよびZIPバックアップ・復元</h2>
+  <ul>
+    <li>動物病院受診用のPDF書き出しと、ZIPバックアップの書き出し・読み込み（復元）は、利用者が自ら実行したときだけ動作します。</li>
+    <li>生成されたPDF・ZIPファイルは、iOSの共有シート、Androidの共有画面、またはファイル保存機能を通じて、利用者が選んだ場所またはアプリにのみ渡され、その後の保管・送信は利用者が管理します。ZIPバックアップを読み込むときも、ファイルは端末内でのみ読み取られます。</li>
+    <li>Androidアプリは<code>android:allowBackup="false"</code>に設定されているため、Androidの自動クラウドバックアップは使用しません。iOSでも、開発者のサーバーや開発者のiCloudアカウントへ記録をアップロードしません。端末の紛失・買い替えやアプリ削除に備え、アプリが提供するZIPバックアップを定期的に作成し、安全な場所に保管することを推奨します。</li>
+  </ul>
+
+  <h2>6. アプリ内購入（App StoreおよびGoogle Play）</h2>
+  <ul>
+    <li>アプリは30日間の無料Pro体験を提供します。体験にカード登録は不要で、体験が終わっても自動で課金されません。</li>
+    <li>Mofulo Proの生涯利用（<code>mofulo_lifetime</code>）は買い切りのアプリ内購入であり、定期購入ではありません。</li>
+    <li>決済はiOSではApp Store、AndroidではGoogle Playの決済システムを通じて処理され、開発者は支払いカード情報や決済アカウント情報を収集・保管しません。</li>
+    <li>アプリは購入の確認と購入の復元のために該当ストアと通信します。App Storeが処理する情報には<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple プライバシーポリシー</a>が、Google Playが処理する情報には<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google プライバシーポリシー</a>が適用されます。</li>
+  </ul>
+
+  <h2>7. ストアのプライバシー開示</h2>
+  <p>開発者はアプリを通じて利用者データを収集せず、第三者と共有しません。Google Playのデータ セーフティ項目およびApp Storeのプライバシー詳細において、開発者によるデータ収集・共有は「収集しない」に該当します。利用者が自らPDFやZIPバックアップを他のアプリと共有することは、利用者の選択による送信です。</p>
+
+  <h2>8. 子どものプライバシー</h2>
+  <p>アプリは13歳未満の子ども（または現地法で定めるデジタル同意年齢未満の子ども）を対象としておらず、誰からも個人情報を収集しないため、子どもの個人情報も収集しません。</p>
+
+  <h2>9. データの保管および削除</h2>
+  <p>すべてのアプリデータは利用者の端末にのみ保管されます。利用者はアプリ内でペット、記録、写真、予定を編集・削除するか、アプリを削除して端末内のデータを削除できます。開発者が別途保管する利用者データはありません。</p>
+
+  <h2>10. ポリシーの変更</h2>
+  <p>本ポリシーを変更する場合は、このページに変更内容と最終更新日を掲載します。重要な変更があるときは、アプリまたはストアページでも案内することがあります。</p>
+
+  <h2>11. お問い合わせ</h2>
+  <p>プライバシーポリシーに関するお問い合わせは、以下までご連絡ください。</p>
+  <ul>
+    <li>開発者: TUKTAK STUDIO</li>
+    <li>代表者（個人情報保護責任者）: Jeong Won（정원）</li>
+    <li>メール: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== 繁體中文 ===================== -->
+<article class="card" id="doc-zh-TW" lang="zh-TW" hidden>
+  <h1>Mofulo 隱私權政策</h1>
+  <p class="meta">最後更新日期：2026年12月30日 · 開發者：TUKTAK STUDIO · 應用程式識別碼：<code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>摘要</strong>
+    <ul>
+      <li>Mofulo 不需要註冊或登入，開發者不會收集使用者的個人資料或寵物資料。</li>
+      <li>寵物檔案、健康紀錄、照片、照護行程、用藥紀錄與獸醫就診紀錄只儲存在您的裝置上，不會傳送到開發者伺服器。</li>
+      <li>本應用程式不含廣告 SDK，也不使用分析或追蹤工具，僅在確認或還原應用程式內購買時與 App Store 或 Google Play 通訊。</li>
+    </ul>
+  </div>
+
+  <h2>1. 適用範圍</h2>
+  <p>本政策適用於 TUKTAK STUDIO（以下稱「開發者」）透過 App Store 與 Google Play 提供的 iOS 與 Android 應用程式 Mofulo（以下稱「本應用程式」）。</p>
+
+  <h2>2. 裝置內（本機）儲存</h2>
+  <ul>
+    <li>您輸入的寵物檔案（名稱、品種、照片等）、健康與照護紀錄（體重、疫苗接種、驅蟲、心絲蟲預防、用藥、健康檢查等）、附加照片、照護行程與獸醫就診紀錄，只儲存在您裝置上的本機儲存空間。</li>
+    <li>開發者沒有儲存或處理使用者資料的自有伺服器。本應用程式不會將寵物資料、健康紀錄、照片、行程或獸醫就診紀錄傳送到開發者或任何第三方伺服器。</li>
+    <li>本應用程式不要求建立帳戶或登入，也不收集姓名、電子郵件地址或電話號碼等個人資料。</li>
+    <li>本應用程式僅在確認或還原應用程式內購買時與 App Store 或 Google Play 通訊。</li>
+    <li>解除安裝本應用程式時，儲存在裝置上的應用程式資料也會一併刪除。若需保留資料，請先匯出 ZIP 備份。</li>
+  </ul>
+
+  <h2>3. 無廣告、無追蹤</h2>
+  <p>本應用程式不含廣告 SDK，也不使用使用行為分析或追蹤工具。</p>
+
+  <h2>4. 權限與裝置內資料處理</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">項目</th><th scope="col">處理方式</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>相機與照片<br>iOS 相機與照片圖庫<br>Android 系統照片選擇器</td>
+        <td>僅在您為寵物檔案或健康紀錄附加照片時使用。所選照片的副本只保存在本應用程式於裝置上的本機儲存空間，不會上傳到外部伺服器。在 iOS 上，本應用程式可能要求相機或照片圖庫權限，以便拍攝照片或從圖庫選擇照片。在 Android 上，照片透過系統照片選擇器選取，本應用程式不會要求存取整個照片圖庫。</td>
+      </tr>
+      <tr>
+        <td>通知<br>iOS 通知<br>Android <code>POST_NOTIFICATIONS</code>、<code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>僅用於在您設定的時間，於裝置上傳送疫苗接種、驅蟲、心絲蟲預防等照護行程以及用藥時間的提醒。提醒在裝置內排程與顯示，不使用外部推播伺服器。</td>
+      </tr>
+      <tr>
+        <td>重新開機後執行<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>僅適用於 Android。用於在裝置重新啟動後，重新排程您設定的照護行程與用藥提醒。</td>
+      </tr>
+      <tr>
+        <td>震動<br><code>VIBRATE</code></td>
+        <td>僅適用於 Android。用於在提醒到達時震動。</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">此外，確認與還原 App Store 或 Google Play 購買所需的基本網路與付款功能，會透過商店付款程式庫使用。在 Android 上，這包括付款權限（<code>com.android.vending.BILLING</code>）與網路權限（<code>INTERNET</code>、<code>ACCESS_NETWORK_STATE</code>）。</p>
+
+  <h2>5. PDF 匯出與 ZIP 備份／還原</h2>
+  <ul>
+    <li>供獸醫就診使用的 PDF 匯出，以及 ZIP 備份的匯出與匯入（還原），都只會在您自行啟動時執行。</li>
+    <li>產生的 PDF 與 ZIP 檔案只會透過 iOS 分享表單、Android 分享畫面或檔案儲存功能，傳送到您選擇的位置或應用程式，之後如何保存或傳送由您自行管理。匯入 ZIP 備份時，檔案也只會在裝置內讀取。</li>
+    <li>Android 應用程式設定為 <code>android:allowBackup="false"</code>，因此不會使用 Android 的自動雲端備份。在 iOS 上，本應用程式也不會將紀錄上傳到開發者伺服器或開發者的 iCloud 帳戶。為因應裝置遺失、更換或解除安裝本應用程式，建議您定期在應用程式內建立 ZIP 備份，並保存在安全的地方。</li>
+  </ul>
+
+  <h2>6. 應用程式內購買（App Store 與 Google Play）</h2>
+  <ul>
+    <li>本應用程式提供 30 天免費 Pro 試用。試用不需要登記付款卡，試用結束後也不會自動扣款。</li>
+    <li>Mofulo Pro 終身使用權（<code>mofulo_lifetime</code>）是一次性應用程式內購買商品，不是訂閱。</li>
+    <li>付款在 iOS 上透過 App Store、在 Android 上透過 Google Play 付款系統處理，開發者不會收集或保存您的付款卡或付款帳戶資料。</li>
+    <li>本應用程式會與相關商店通訊，以確認與還原購買。App Store 處理的資訊適用 <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Apple 隱私權政策</a>。Google Play 處理的資訊適用 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google 隱私權政策</a>。</li>
+  </ul>
+
+  <h2>7. 商店隱私權揭露</h2>
+  <p>開發者不會透過本應用程式收集使用者資料，也不會與第三方分享。就 Google Play 資料安全性與 App Store 隱私權詳細資訊而言，這相當於開發者不收集也不分享資料。若您自行將 PDF 或 ZIP 備份分享給其他應用程式，該傳送是依您的選擇進行。</p>
+
+  <h2>8. 兒童隱私</h2>
+  <p>本應用程式並非以未滿 13 歲的兒童（或當地法律規定的數位同意年齡以下者）為對象。由於不會向任何人收集個人資料，因此也不會收集兒童的個人資料。</p>
+
+  <h2>9. 資料保存與刪除</h2>
+  <p>所有應用程式資料只保存在您的裝置上。您可以在應用程式內修改或刪除寵物、紀錄、照片與行程，或解除安裝應用程式以刪除裝置內資料。開發者沒有另行保存的使用者資料。</p>
+
+  <h2>10. 政策變更</h2>
+  <p>若本政策變更，將在此頁面公布變更內容與最後更新日期。如有重大變更，也可能透過應用程式或商店頁面另行告知。</p>
+
+  <h2>11. 聯絡方式</h2>
+  <p>如對本隱私權政策有任何疑問，請透過以下方式聯絡。</p>
+  <ul>
+    <li>開發者：TUKTAK STUDIO</li>
+    <li>代表人（個人資料保護負責人）：Jeong Won（정원）</li>
+    <li>電子郵件：<a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Tiếng Việt ===================== -->
+<article class="card" id="doc-vi" lang="vi" hidden>
+  <h1>Chính sách quyền riêng tư của Mofulo</h1>
+  <p class="meta">Cập nhật lần cuối: 30 tháng 12 năm 2026 · Nhà phát triển: TUKTAK STUDIO · Mã ứng dụng: <code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>Tóm tắt</strong>
+    <ul>
+      <li>Mofulo không yêu cầu đăng ký hay đăng nhập, và nhà phát triển không thu thập thông tin cá nhân hay thông tin thú cưng của bạn.</li>
+      <li>Hồ sơ thú cưng, nhật ký sức khỏe, ảnh, lịch chăm sóc, nhật ký dùng thuốc và nhật ký khám thú y chỉ được lưu trên thiết bị của bạn và không bao giờ được gửi tới máy chủ của nhà phát triển.</li>
+      <li>Ứng dụng không chứa SDK quảng cáo hay công cụ phân tích/theo dõi, và chỉ liên lạc với App Store hoặc Google Play để xác minh hoặc khôi phục giao dịch mua.</li>
+    </ul>
+  </div>
+
+  <h2>1. Phạm vi áp dụng</h2>
+  <p>Chính sách này áp dụng cho ứng dụng iOS và Android Mofulo (“Ứng dụng”) do TUKTAK STUDIO (“Nhà phát triển”) cung cấp qua App Store và Google Play.</p>
+
+  <h2>2. Lưu trữ trên thiết bị</h2>
+  <ul>
+    <li>Hồ sơ thú cưng (tên, giống, ảnh, v.v.), nhật ký sức khỏe và chăm sóc (cân nặng, tiêm phòng, tẩy giun, phòng giun tim, dùng thuốc, khám định kỳ, v.v.), ảnh đính kèm, lịch chăm sóc và nhật ký khám thú y mà bạn nhập chỉ được lưu trong bộ nhớ cục bộ của Ứng dụng trên thiết bị.</li>
+    <li>Nhà phát triển không vận hành máy chủ lưu trữ hoặc xử lý dữ liệu người dùng. Ứng dụng không gửi thông tin thú cưng, nhật ký sức khỏe, ảnh, lịch hay nhật ký khám thú y tới máy chủ của nhà phát triển hay bên thứ ba.</li>
+    <li>Ứng dụng không yêu cầu tạo tài khoản hay đăng nhập, và không thu thập thông tin cá nhân như họ tên, địa chỉ email hay số điện thoại.</li>
+    <li>Ứng dụng chỉ liên lạc với App Store hoặc Google Play để xác minh hoặc khôi phục giao dịch mua trong ứng dụng.</li>
+    <li>Gỡ Ứng dụng cũng xóa dữ liệu ứng dụng đã lưu trên thiết bị. Nếu cần giữ dữ liệu, hãy xuất bản sao lưu ZIP trước.</li>
+  </ul>
+
+  <h2>3. Không quảng cáo, không theo dõi</h2>
+  <p>Ứng dụng không chứa SDK quảng cáo và không dùng công cụ phân tích hay theo dõi.</p>
+
+  <h2>4. Quyền truy cập và xử lý dữ liệu trên thiết bị</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Hạng mục</th><th scope="col">Cách xử lý</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Máy ảnh và ảnh<br>Máy ảnh và thư viện ảnh trên iOS<br>Trình chọn ảnh hệ thống trên Android</td>
+        <td>Chỉ dùng khi bạn đính kèm ảnh vào hồ sơ thú cưng hoặc nhật ký sức khỏe. Bản sao của ảnh đã chọn chỉ được lưu trong bộ nhớ cục bộ của Ứng dụng trên thiết bị và không bao giờ được tải lên máy chủ bên ngoài. Trên iOS, Ứng dụng có thể yêu cầu quyền máy ảnh hoặc thư viện ảnh để bạn chụp ảnh hoặc chọn ảnh từ thư viện. Trên Android, ảnh được chọn qua trình chọn ảnh hệ thống, và Ứng dụng không yêu cầu quyền truy cập toàn bộ thư viện ảnh.</td>
+      </tr>
+      <tr>
+        <td>Thông báo<br>Thông báo trên iOS<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>Chỉ dùng để gửi lời nhắc trên thiết bị vào thời điểm bạn đặt cho lịch chăm sóc như tiêm phòng, tẩy giun, phòng giun tim, và giờ dùng thuốc. Lời nhắc được lên lịch và hiển thị trên thiết bị, không dùng máy chủ đẩy bên ngoài.</td>
+      </tr>
+      <tr>
+        <td>Chạy sau khi khởi động lại<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Chỉ áp dụng trên Android. Dùng để lên lịch lại lời nhắc lịch chăm sóc và dùng thuốc sau khi thiết bị khởi động lại.</td>
+      </tr>
+      <tr>
+        <td>Rung<br><code>VIBRATE</code></td>
+        <td>Chỉ áp dụng trên Android. Dùng để rung khi lời nhắc đến.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Ngoài ra, các khả năng mạng và thanh toán cơ bản cần để xác minh và khôi phục giao dịch mua trên App Store hoặc Google Play được dùng thông qua thư viện thanh toán của cửa hàng. Trên Android, điều này bao gồm quyền thanh toán (<code>com.android.vending.BILLING</code>) và quyền mạng (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>).</p>
+
+  <h2>5. Xuất PDF và sao lưu/khôi phục ZIP</h2>
+  <ul>
+    <li>Xuất PDF để mang đi khám thú y và xuất/nhập (khôi phục) bản sao lưu ZIP chỉ chạy khi bạn tự khởi động.</li>
+    <li>Tệp PDF và ZIP được tạo chỉ được chuyển tới vị trí hoặc ứng dụng bạn chọn qua bảng chia sẻ iOS, bảng chia sẻ Android hoặc trình lưu tệp, và bạn tự quản lý việc lưu trữ hay gửi đi sau đó. Khi nhập bản sao lưu ZIP, tệp chỉ được đọc trên thiết bị của bạn.</li>
+    <li>Ứng dụng Android được cấu hình với <code>android:allowBackup="false"</code>, nên không dùng sao lưu đám mây tự động của Android. Trên iOS, Ứng dụng cũng không tải nhật ký lên máy chủ của nhà phát triển hay tài khoản iCloud của nhà phát triển. Để phòng khi mất hoặc đổi thiết bị, hoặc gỡ Ứng dụng, chúng tôi khuyến nghị bạn thường xuyên tạo bản sao lưu ZIP trong Ứng dụng và giữ ở nơi an toàn.</li>
+  </ul>
+
+  <h2>6. Mua trong ứng dụng (App Store và Google Play)</h2>
+  <ul>
+    <li>Ứng dụng cung cấp bản dùng thử Pro miễn phí 30 ngày. Bản dùng thử không yêu cầu thẻ thanh toán, và bạn không bị tính phí tự động khi hết thời gian dùng thử.</li>
+    <li>Quyền dùng trọn đời Mofulo Pro (<code>mofulo_lifetime</code>) là giao dịch mua trong ứng dụng một lần, không phải gói đăng ký.</li>
+    <li>Thanh toán được xử lý qua App Store trên iOS và Google Play Billing trên Android. Nhà phát triển không thu thập hay lưu thông tin thẻ hoặc tài khoản thanh toán của bạn.</li>
+    <li>Ứng dụng liên lạc với cửa hàng tương ứng để xác minh và khôi phục giao dịch mua. Thông tin do App Store xử lý tuân theo <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Apple</a>. Thông tin do Google Play xử lý tuân theo <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Chính sách quyền riêng tư của Google</a>.</li>
+  </ul>
+
+  <h2>7. Công bố quyền riêng tư trên cửa hàng</h2>
+  <p>Nhà phát triển không thu thập dữ liệu người dùng qua Ứng dụng và không chia sẻ với bên thứ ba. Đối với mục An toàn dữ liệu trên Google Play và thông tin quyền riêng tư trên App Store, điều này tương ứng với việc nhà phát triển không thu thập hay chia sẻ dữ liệu. Nếu bạn chọn chia sẻ tệp PDF hoặc bản sao lưu ZIP với ứng dụng khác, việc chuyển đó diễn ra theo quyết định của bạn.</p>
+
+  <h2>8. Quyền riêng tư của trẻ em</h2>
+  <p>Ứng dụng không hướng tới trẻ em dưới 13 tuổi (hoặc độ tuổi đồng ý kỹ thuật số theo luật địa phương). Vì không thu thập thông tin cá nhân từ bất kỳ ai, Ứng dụng cũng không thu thập thông tin cá nhân của trẻ em.</p>
+
+  <h2>9. Lưu giữ và xóa dữ liệu</h2>
+  <p>Mọi dữ liệu ứng dụng chỉ nằm trên thiết bị của bạn. Bạn có thể sửa hoặc xóa thú cưng, nhật ký, ảnh và lịch trong Ứng dụng, hoặc gỡ Ứng dụng để xóa dữ liệu cục bộ. Nhà phát triển không giữ bản sao riêng dữ liệu của bạn.</p>
+
+  <h2>10. Thay đổi chính sách</h2>
+  <p>Nếu chính sách này thay đổi, nội dung cập nhật và ngày cập nhật lần cuối sẽ được đăng trên trang này. Những thay đổi quan trọng cũng có thể được thông báo trong Ứng dụng hoặc trên trang cửa hàng.</p>
+
+  <h2>11. Liên hệ</h2>
+  <p>Nếu có câu hỏi về chính sách quyền riêng tư này, vui lòng liên hệ:</p>
+  <ul>
+    <li>Nhà phát triển: TUKTAK STUDIO</li>
+    <li>Người đại diện (cán bộ bảo vệ dữ liệu cá nhân): Jeong Won (정원)</li>
+    <li>Email: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Español ===================== -->
+<article class="card" id="doc-es" lang="es" hidden>
+  <h1>Política de privacidad de Mofulo</h1>
+  <p class="meta">Última actualización: 30 de diciembre de 2026 · Desarrollador: TUKTAK STUDIO · ID de la aplicación: <code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>Resumen</strong>
+    <ul>
+      <li>Mofulo no requiere registro ni inicio de sesión, y el desarrollador no recopila información personal ni información de mascotas.</li>
+      <li>Los perfiles de mascotas, los registros de salud, las fotos, los calendarios de cuidados, los registros de medicación y los registros de visitas veterinarias se guardan solo en tu dispositivo y nunca se envían a un servidor del desarrollador.</li>
+      <li>La aplicación no incluye SDK de publicidad ni herramientas de análisis o seguimiento, y se comunica con App Store o Google Play solo para verificar o restaurar compras.</li>
+    </ul>
+  </div>
+
+  <h2>1. Ámbito</h2>
+  <p>Esta política se aplica a la aplicación iOS y Android Mofulo (la “Aplicación”) que TUKTAK STUDIO (el “Desarrollador”) ofrece a través de App Store y Google Play.</p>
+
+  <h2>2. Almacenamiento local en el dispositivo</h2>
+  <ul>
+    <li>Los perfiles de mascotas (nombre, raza, foto, etc.), los registros de salud y cuidados (peso, vacunas, desparasitación, prevención de dirofilariosis, medicación, revisiones, etc.), las fotos adjuntas, los calendarios de cuidados y los registros de visitas veterinarias que introduces se guardan solo en el almacenamiento local de la Aplicación en tu dispositivo.</li>
+    <li>El Desarrollador no opera servidores que almacenen o procesen datos de usuarios. La Aplicación no envía información de mascotas, registros de salud, fotos, calendarios ni registros de visitas veterinarias al Desarrollador ni a servidores de terceros.</li>
+    <li>La Aplicación no exige crear una cuenta ni iniciar sesión, y no recopila información personal como tu nombre, correo electrónico o número de teléfono.</li>
+    <li>La Aplicación se comunica con App Store o Google Play solo para verificar o restaurar compras en la aplicación.</li>
+    <li>Al desinstalar la Aplicación también se eliminan los datos guardados en el dispositivo. Si necesitas conservarlos, exporta antes una copia de seguridad ZIP.</li>
+  </ul>
+
+  <h2>3. Sin anuncios ni seguimiento</h2>
+  <p>La Aplicación no incluye SDK de publicidad y no usa herramientas de análisis ni de seguimiento.</p>
+
+  <h2>4. Permisos y tratamiento de datos en el dispositivo</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Elemento</th><th scope="col">Cómo se trata</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Cámara y fotos<br>Cámara y fototeca de iOS<br>Selector de fotos del sistema de Android</td>
+        <td>Se usan solo cuando adjuntas una foto a un perfil de mascota o a un registro de salud. Una copia de la foto seleccionada se guarda en el almacenamiento local de la Aplicación en tu dispositivo y nunca se sube a un servidor externo. En iOS, la Aplicación puede solicitar acceso a la cámara o a la fototeca para que puedas hacer una foto o elegir una de tu fototeca. En Android, las fotos se eligen mediante el selector de fotos del sistema, y la Aplicación no solicita acceso a toda tu fototeca.</td>
+      </tr>
+      <tr>
+        <td>Notificaciones<br>Notificaciones de iOS<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>Se usan solo para enviar recordatorios locales a las horas que configures para calendarios de cuidados como vacunas, desparasitación y prevención de dirofilariosis, y para las horas de medicación. Los recordatorios se programan y se muestran en tu dispositivo, sin ningún servidor de notificaciones push externo.</td>
+      </tr>
+      <tr>
+        <td>Ejecución tras el reinicio<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Solo se aplica en Android. Se usa para volver a programar tus recordatorios de cuidados y medicación después de reiniciar el dispositivo.</td>
+      </tr>
+      <tr>
+        <td>Vibración<br><code>VIBRATE</code></td>
+        <td>Solo se aplica en Android. Se usa para vibrar cuando llega un recordatorio.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Además, las capacidades básicas de red y facturación necesarias para verificar y restaurar compras de App Store o Google Play se usan a través de la biblioteca de facturación de la tienda. En Android esto incluye el permiso de facturación (<code>com.android.vending.BILLING</code>) y los permisos de red (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>).</p>
+
+  <h2>5. Exportación PDF y copia de seguridad/restauración ZIP</h2>
+  <ul>
+    <li>La exportación PDF para visitas veterinarias y la exportación/importación (restauración) de copias de seguridad ZIP solo se ejecutan cuando tú las inicias.</li>
+    <li>Los archivos PDF y ZIP generados se entregan solo a la ubicación o aplicación que elijas mediante la hoja de uso compartido de iOS, la hoja de uso compartido de Android o el guardado de archivos, y tú decides cómo se almacenan o envían después. Al importar una copia de seguridad ZIP, el archivo se lee solo en tu dispositivo.</li>
+    <li>La Aplicación de Android está configurada con <code>android:allowBackup="false"</code>, por lo que no usa la copia de seguridad automática en la nube de Android. En iOS, la Aplicación tampoco sube registros a un servidor del desarrollador ni a una cuenta de iCloud del desarrollador. Para protegerte ante la pérdida o el cambio de dispositivo, o la desinstalación de la Aplicación, te recomendamos crear periódicamente una copia de seguridad ZIP en la Aplicación y guardarla en un lugar seguro.</li>
+  </ul>
+
+  <h2>6. Compras en la aplicación (App Store y Google Play)</h2>
+  <ul>
+    <li>La Aplicación ofrece una prueba gratuita de Pro de 30 días. La prueba no requiere tarjeta de pago, y no se te cobra automáticamente cuando termina la prueba.</li>
+    <li>El desbloqueo de por vida de Mofulo Pro (<code>mofulo_lifetime</code>) es una compra única en la aplicación, no una suscripción.</li>
+    <li>Los pagos se procesan a través de App Store en iOS y de Google Play Billing en Android. El Desarrollador no recopila ni guarda los datos de tu tarjeta ni de tu cuenta de facturación.</li>
+    <li>La Aplicación se comunica con la tienda correspondiente para verificar y restaurar las compras. La información que trata App Store se rige por la <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Política de privacidad de Apple</a>. La información que trata Google Play se rige por la <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidad de Google</a>.</li>
+  </ul>
+
+  <h2>7. Divulgaciones de privacidad de las tiendas</h2>
+  <p>El Desarrollador no recopila datos de usuarios a través de la Aplicación ni los comparte con terceros. En Seguridad de los datos de Google Play y en los detalles de privacidad de App Store, esto corresponde a que el desarrollador no recopila ni comparte datos. Si decides compartir un PDF o una copia de seguridad ZIP con otra aplicación, esa transferencia ocurre por tu propia decisión.</p>
+
+  <h2>8. Privacidad de los menores</h2>
+  <p>La Aplicación no está dirigida a menores de 13 años (o de la edad de consentimiento digital aplicable según la legislación local). Como no recopila información personal de nadie, tampoco recopila información personal de menores.</p>
+
+  <h2>9. Conservación y eliminación de datos</h2>
+  <p>Todos los datos de la aplicación permanecen en tu dispositivo. Puedes editar o eliminar mascotas, registros, fotos y calendarios dentro de la Aplicación, o desinstalarla para borrar sus datos locales. El Desarrollador no conserva una copia aparte de tus datos.</p>
+
+  <h2>10. Cambios en esta política</h2>
+  <p>Si esta política cambia, el texto actualizado y la fecha de última actualización se publicarán en esta página. Los cambios importantes también pueden anunciarse en la Aplicación o en la ficha de la tienda.</p>
+
+  <h2>11. Contacto</h2>
+  <p>Si tienes preguntas sobre esta política de privacidad, contacta con:</p>
+  <ul>
+    <li>Desarrollador: TUKTAK STUDIO</li>
+    <li>Representante (responsable de privacidad): Jeong Won (정원)</li>
+    <li>Correo: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Deutsch ===================== -->
+<article class="card" id="doc-de" lang="de" hidden>
+  <h1>Datenschutzerklärung für Mofulo</h1>
+  <p class="meta">Zuletzt aktualisiert: 30. Dezember 2026 · Entwickler: TUKTAK STUDIO · App-ID: <code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>Kurzfassung</strong>
+    <ul>
+      <li>Mofulo erfordert keine Registrierung und keine Anmeldung, und der Entwickler erhebt keine personenbezogenen Daten und keine Haustierdaten.</li>
+      <li>Haustierprofile, Gesundheitsakten, Fotos, Pflegepläne, Medikamentenprotokolle und Tierarztbesuche werden nur auf Ihrem Gerät gespeichert und niemals an einen Server des Entwicklers gesendet.</li>
+      <li>Die App enthält keine Werbe-SDKs und keine Analyse- oder Tracking-Tools und kommuniziert mit dem App Store oder Google Play nur, um Käufe zu prüfen oder wiederherzustellen.</li>
+    </ul>
+  </div>
+
+  <h2>1. Geltungsbereich</h2>
+  <p>Diese Erklärung gilt für die iOS- und Android-App Mofulo (die „App“), die TUKTAK STUDIO (der „Entwickler“) über den App Store und Google Play bereitstellt.</p>
+
+  <h2>2. Lokale Speicherung auf dem Gerät</h2>
+  <ul>
+    <li>Haustierprofile (Name, Rasse, Foto usw.), Gesundheits- und Pflegeakten (Gewicht, Impfungen, Entwurmung, Herzwurmprophylaxe, Medikamente, Untersuchungen usw.), angehängte Fotos, Pflegepläne und Tierarztbesuche, die Sie eingeben, werden nur im lokalen Speicher der App auf Ihrem Gerät gespeichert.</li>
+    <li>Der Entwickler betreibt keine Server, die Nutzerdaten speichern oder verarbeiten. Die App sendet keine Haustierdaten, Gesundheitsakten, Fotos, Termine oder Tierarztbesuche an den Entwickler oder an Server Dritter.</li>
+    <li>Die App verlangt kein Konto und keine Anmeldung und erhebt keine personenbezogenen Daten wie Name, E-Mail-Adresse oder Telefonnummer.</li>
+    <li>Die App kommuniziert mit dem App Store oder Google Play nur, um In-App-Käufe zu prüfen oder wiederherzustellen.</li>
+    <li>Wenn Sie die App deinstallieren, werden auch die auf dem Gerät gespeicherten App-Daten gelöscht. Exportieren Sie zuvor ein ZIP-Backup, wenn Sie Ihre Daten behalten möchten.</li>
+  </ul>
+
+  <h2>3. Keine Werbung, kein Tracking</h2>
+  <p>Die App enthält keine Werbe-SDKs und verwendet keine Analyse- oder Tracking-Tools.</p>
+
+  <h2>4. Berechtigungen und Datenverarbeitung auf dem Gerät</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Punkt</th><th scope="col">Verarbeitung</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Kamera und Fotos<br>iOS-Kamera und Fotomediathek<br>Android-Systemfotoauswahl</td>
+        <td>Werden nur verwendet, wenn Sie einem Haustierprofil oder einer Gesundheitsakte ein Foto hinzufügen. Eine Kopie des ausgewählten Fotos bleibt im lokalen Speicher der App auf Ihrem Gerät und wird niemals auf einen externen Server hochgeladen. Unter iOS kann die App Zugriff auf Kamera oder Fotomediathek anfordern, damit Sie ein Foto aufnehmen oder eines aus Ihrer Mediathek wählen können. Unter Android werden Fotos über die Systemfotoauswahl gewählt, und die App fordert keinen Zugriff auf Ihre gesamte Fotomediathek an.</td>
+      </tr>
+      <tr>
+        <td>Benachrichtigungen<br>iOS-Benachrichtigungen<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>Werden nur verwendet, um zu den von Ihnen festgelegten Zeiten lokale Erinnerungen für Pflegepläne wie Impfungen, Entwurmung und Herzwurmprophylaxe sowie für Medikamentenzeiten zu senden. Erinnerungen werden auf Ihrem Gerät geplant und angezeigt, ohne einen externen Push-Server.</td>
+      </tr>
+      <tr>
+        <td>Ausführung nach Neustart<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Gilt nur unter Android. Wird verwendet, um Ihre Pflege- und Medikamentenerinnerungen nach einem Neustart des Geräts erneut zu planen.</td>
+      </tr>
+      <tr>
+        <td>Vibration<br><code>VIBRATE</code></td>
+        <td>Gilt nur unter Android. Wird verwendet, um zu vibrieren, wenn eine Erinnerung eintrifft.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Darüber hinaus werden die für die Prüfung und Wiederherstellung von App-Store- oder Google-Play-Käufen erforderlichen grundlegenden Netzwerk- und Abrechnungsfunktionen über die Abrechnungsbibliothek des Stores verwendet. Unter Android umfasst dies die Abrechnungsberechtigung (<code>com.android.vending.BILLING</code>) und Netzwerkberechtigungen (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>).</p>
+
+  <h2>5. PDF-Export und ZIP-Backup/Wiederherstellung</h2>
+  <ul>
+    <li>Der PDF-Export für Tierarztbesuche und der ZIP-Backup-Export/-Import (Wiederherstellung) laufen nur, wenn Sie sie selbst starten.</li>
+    <li>Erzeugte PDF- und ZIP-Dateien werden nur an den Ort oder die App übergeben, die Sie über das iOS-Teilen-Menü, das Android-Teilen-Menü oder die Dateispeicherung wählen. Wie sie danach gespeichert oder gesendet werden, bestimmen Sie. Beim Import eines ZIP-Backups wird die Datei nur auf Ihrem Gerät gelesen.</li>
+    <li>Die Android-App ist mit <code>android:allowBackup="false"</code> konfiguriert und verwendet daher nicht das automatische Cloud-Backup von Android. Unter iOS lädt die App ebenfalls keine Einträge auf einen Server des Entwicklers oder ein iCloud-Konto des Entwicklers hoch. Zum Schutz vor Verlust oder Austausch Ihres Geräts oder vor einer Deinstallation der App empfehlen wir, regelmäßig in der App ein ZIP-Backup zu erstellen und es an einem sicheren Ort aufzubewahren.</li>
+  </ul>
+
+  <h2>6. In-App-Käufe (App Store und Google Play)</h2>
+  <ul>
+    <li>Die App bietet eine 30-tägige kostenlose Pro-Testphase. Für die Testphase ist keine Zahlungskarte erforderlich, und nach Ende der Testphase erfolgt keine automatische Belastung.</li>
+    <li>Die lebenslange Freischaltung von Mofulo Pro (<code>mofulo_lifetime</code>) ist ein einmaliger In-App-Kauf, kein Abonnement.</li>
+    <li>Käufe werden unter iOS über den App Store und unter Android über Google Play Billing abgewickelt. Der Entwickler erhebt oder speichert keine Zahlungskarten- oder Rechnungskonto-Daten.</li>
+    <li>Die App kommuniziert mit dem jeweiligen Store, um Käufe zu prüfen und wiederherzustellen. Informationen, die der App Store verarbeitet, unterliegen der <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Datenschutzrichtlinie von Apple</a>. Informationen, die Google Play verarbeitet, unterliegen der <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von Google</a>.</li>
+  </ul>
+
+  <h2>7. Datenschutzangaben in den Stores</h2>
+  <p>Der Entwickler erhebt über die App keine Nutzerdaten und gibt sie nicht an Dritte weiter. Für die Datensicherheit bei Google Play und die Datenschutzdetails im App Store entspricht dies keiner Datenerhebung oder -weitergabe durch den Entwickler. Wenn Sie eine PDF- oder ZIP-Backup-Datei mit einer anderen App teilen, erfolgt diese Übermittlung auf Ihre eigene Veranlassung.</p>
+
+  <h2>8. Datenschutz von Kindern</h2>
+  <p>Die App richtet sich nicht an Kinder unter 13 Jahren (oder unter dem nach lokalem Recht geltenden Alter für die digitale Einwilligung). Da sie von niemandem personenbezogene Daten erhebt, erhebt sie auch keine personenbezogenen Daten von Kindern.</p>
+
+  <h2>9. Aufbewahrung und Löschung von Daten</h2>
+  <p>Alle App-Daten bleiben auf Ihrem Gerät. Sie können Haustiere, Einträge, Fotos und Termine in der App bearbeiten oder löschen oder die App deinstallieren, um die lokalen Daten zu entfernen. Der Entwickler hält keine gesonderte Kopie Ihrer Daten.</p>
+
+  <h2>10. Änderungen dieser Erklärung</h2>
+  <p>Wenn sich diese Erklärung ändert, werden der aktualisierte Text und das Datum der letzten Aktualisierung auf dieser Seite veröffentlicht. Wesentliche Änderungen können auch in der App oder im Store-Eintrag angekündigt werden.</p>
+
+  <h2>11. Kontakt</h2>
+  <p>Bei Fragen zu dieser Datenschutzerklärung wenden Sie sich bitte an:</p>
+  <ul>
+    <li>Entwickler: TUKTAK STUDIO</li>
+    <li>Vertretungsberechtigte Person (Datenschutzbeauftragte): Jeong Won (정원)</li>
+    <li>E-Mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
+<!-- ===================== Português ===================== -->
+<article class="card" id="doc-pt" lang="pt" hidden>
+  <h1>Política de Privacidade do Mofulo</h1>
+  <p class="meta">Última atualização: 30 de dezembro de 2026 · Desenvolvedor: TUKTAK STUDIO · ID do aplicativo: <code>com.tuktakstudio.mofulo</code></p>
+
+  <div class="summary">
+    <strong>Resumo</strong>
+    <ul>
+      <li>O Mofulo não exige cadastro nem login, e o desenvolvedor não coleta informações pessoais nem informações de pets.</li>
+      <li>Perfis de pets, registros de saúde, fotos, agendas de cuidados, registros de medicação e registros de consultas veterinárias ficam armazenados somente no seu dispositivo e nunca são enviados a um servidor do desenvolvedor.</li>
+      <li>O aplicativo não contém SDKs de anúncios nem ferramentas de análise ou rastreamento e se comunica com a App Store ou o Google Play somente para verificar ou restaurar compras.</li>
+    </ul>
+  </div>
+
+  <h2>1. Escopo</h2>
+  <p>Esta política se aplica ao aplicativo iOS e Android Mofulo (o “Aplicativo”) fornecido pela TUKTAK STUDIO (o “Desenvolvedor”) por meio da App Store e do Google Play.</p>
+
+  <h2>2. Armazenamento local no dispositivo</h2>
+  <ul>
+    <li>Os perfis de pets (nome, raça, foto etc.), registros de saúde e cuidados (peso, vacinas, vermifugação, prevenção de dirofilariose, medicamentos, check-ups etc.), fotos anexadas, agendas de cuidados e registros de consultas veterinárias que você informa ficam armazenados somente no armazenamento local do Aplicativo no seu dispositivo.</li>
+    <li>O Desenvolvedor não opera servidores que armazenem ou processem dados de usuários. O Aplicativo não envia informações de pets, registros de saúde, fotos, agendas ou registros de consultas veterinárias ao Desenvolvedor nem a servidores de terceiros.</li>
+    <li>O Aplicativo não exige criação de conta nem login e não coleta informações pessoais como nome, e-mail ou número de telefone.</li>
+    <li>O Aplicativo se comunica com a App Store ou o Google Play somente para verificar ou restaurar compras no aplicativo.</li>
+    <li>Desinstalar o Aplicativo também apaga os dados salvos no dispositivo. Se precisar manter os dados, exporte antes um backup ZIP.</li>
+  </ul>
+
+  <h2>3. Sem anúncios e sem rastreamento</h2>
+  <p>O Aplicativo não contém SDKs de anúncios e não usa ferramentas de análise ou rastreamento.</p>
+
+  <h2>4. Permissões e tratamento de dados no dispositivo</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Item</th><th scope="col">Como é tratado</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Câmera e fotos<br>Câmera e biblioteca de fotos do iOS<br>Seletor de fotos do sistema Android</td>
+        <td>Usados somente quando você anexa uma foto a um perfil de pet ou a um registro de saúde. Uma cópia da foto selecionada fica no armazenamento local do Aplicativo no seu dispositivo e nunca é enviada a um servidor externo. No iOS, o Aplicativo pode solicitar acesso à câmera ou à biblioteca de fotos para você tirar uma foto ou escolher uma da biblioteca. No Android, as fotos são escolhidas pelo seletor de fotos do sistema, e o Aplicativo não solicita acesso a toda a sua biblioteca de fotos.</td>
+      </tr>
+      <tr>
+        <td>Notificações<br>Notificações do iOS<br>Android <code>POST_NOTIFICATIONS</code>, <code>SCHEDULE_EXACT_ALARM</code></td>
+        <td>Usadas somente para enviar lembretes locais nos horários que você definir para agendas de cuidados como vacinas, vermifugação e prevenção de dirofilariose, e para horários de medicação. Os lembretes são agendados e exibidos no seu dispositivo, sem servidor de push externo.</td>
+      </tr>
+      <tr>
+        <td>Execução após reinício<br><code>RECEIVE_BOOT_COMPLETED</code></td>
+        <td>Aplica-se somente no Android. Usado para reagendar seus lembretes de cuidados e medicação depois que o dispositivo reinicia.</td>
+      </tr>
+      <tr>
+        <td>Vibração<br><code>VIBRATE</code></td>
+        <td>Aplica-se somente no Android. Usado para vibrar quando um lembrete chega.</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="note">Além disso, os recursos básicos de rede e cobrança necessários para verificar e restaurar compras da App Store ou do Google Play são usados por meio da biblioteca de cobrança da loja. No Android, isso inclui a permissão de cobrança (<code>com.android.vending.BILLING</code>) e as permissões de rede (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>).</p>
+
+  <h2>5. Exportação em PDF e backup/restauração ZIP</h2>
+  <ul>
+    <li>A exportação em PDF para consultas veterinárias e a exportação/importação (restauração) de backup ZIP só são executadas quando você as inicia.</li>
+    <li>Os arquivos PDF e ZIP gerados são entregues somente ao local ou aplicativo que você escolher pela folha de compartilhamento do iOS, pela folha de compartilhamento do Android ou pelo salvamento de arquivos, e você controla como eles são armazenados ou enviados depois. Ao importar um backup ZIP, o arquivo é lido somente no seu dispositivo.</li>
+    <li>O Aplicativo Android está configurado com <code>android:allowBackup="false"</code>, portanto não usa o backup automático na nuvem do Android. No iOS, o Aplicativo também não envia registros a um servidor do desenvolvedor nem a uma conta iCloud do desenvolvedor. Para se proteger contra perda ou troca do dispositivo, ou desinstalação do Aplicativo, recomendamos criar regularmente um backup ZIP no Aplicativo e guardá-lo em um local seguro.</li>
+  </ul>
+
+  <h2>6. Compras no aplicativo (App Store e Google Play)</h2>
+  <ul>
+    <li>O Aplicativo oferece um teste gratuito do Pro de 30 dias. O teste não exige cartão de pagamento, e você não é cobrado automaticamente quando o teste termina.</li>
+    <li>O desbloqueio vitalício do Mofulo Pro (<code>mofulo_lifetime</code>) é uma compra única no aplicativo, não uma assinatura.</li>
+    <li>As compras são processadas pela App Store no iOS e pelo Google Play Billing no Android. O Desenvolvedor não coleta nem armazena dados do seu cartão ou da sua conta de cobrança.</li>
+    <li>O Aplicativo se comunica com a loja correspondente para verificar e restaurar compras. As informações processadas pela App Store são regidas pela <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Apple</a>. As informações processadas pelo Google Play são regidas pela <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de Privacidade do Google</a>.</li>
+  </ul>
+
+  <h2>7. Divulgações de privacidade das lojas</h2>
+  <p>O Desenvolvedor não coleta dados de usuários por meio do Aplicativo e não os compartilha com terceiros. Na Segurança dos dados do Google Play e nos detalhes de privacidade da App Store, isso corresponde a nenhuma coleta ou compartilhamento de dados pelo desenvolvedor. Se você optar por compartilhar um PDF ou backup ZIP com outro aplicativo, essa transferência ocorre por sua própria iniciativa.</p>
+
+  <h2>8. Privacidade de crianças</h2>
+  <p>O Aplicativo não é direcionado a crianças menores de 13 anos (ou da idade de consentimento digital aplicável segundo a lei local). Como não coleta informações pessoais de ninguém, também não coleta informações pessoais de crianças.</p>
+
+  <h2>9. Retenção e exclusão de dados</h2>
+  <p>Todos os dados do aplicativo permanecem no seu dispositivo. Você pode editar ou excluir pets, registros, fotos e agendas no Aplicativo, ou desinstalá-lo para remover os dados locais. O Desenvolvedor não mantém uma cópia separada dos seus dados.</p>
+
+  <h2>10. Alterações nesta política</h2>
+  <p>Se esta política mudar, o texto atualizado e a data da última atualização serão publicados nesta página. Alterações importantes também podem ser anunciadas no Aplicativo ou na página da loja.</p>
+
+  <h2>11. Contato</h2>
+  <p>Em caso de dúvidas sobre esta política de privacidade, entre em contato:</p>
+  <ul>
+    <li>Desenvolvedor: TUKTAK STUDIO</li>
+    <li>Representante (encarregado de privacidade): Jeong Won (정원)</li>
+    <li>E-mail: <a href="mailto:tuktakstudio.official@gmail.com">tuktakstudio.official@gmail.com</a></li>
+  </ul>
+</article>
+
 </main>
 <footer>© 2026 TUKTAK STUDIO · Mofulo · com.tuktakstudio.mofulo</footer>
 
 <script>
+var LANGS = ['ko','en','ja','zh-TW','vi','es','de','pt'];
+var TITLES = {
+  ko: 'Mofulo 개인정보처리방침 · Privacy Policy',
+  en: 'Mofulo Privacy Policy',
+  ja: 'Mofulo プライバシーポリシー',
+  'zh-TW': 'Mofulo 隱私權政策',
+  vi: 'Chính sách quyền riêng tư của Mofulo',
+  es: 'Política de privacidad de Mofulo',
+  de: 'Datenschutzerklärung für Mofulo',
+  pt: 'Política de Privacidade do Mofulo'
+};
+function normalizeLang(raw){
+  if (!raw) return null;
+  var s = String(raw).trim().replace('_','-');
+  var lower = s.toLowerCase();
+  if (lower === 'zh-tw' || lower === 'zh-hant' || lower.indexOf('zh-tw') === 0 || lower.indexOf('zh-hant') === 0 || lower === 'zh-hk' || lower === 'zh-mo') return 'zh-TW';
+  for (var i = 0; i < LANGS.length; i++) {
+    if (LANGS[i].toLowerCase() === lower) return LANGS[i];
+    if (LANGS[i] !== 'zh-TW' && lower.indexOf(LANGS[i].toLowerCase() + '-') === 0) return LANGS[i];
+  }
+  return null;
+}
+function detectLang(){
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  if (q) return q;
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  if (h) return h;
+  var nav = (navigator.language || navigator.userLanguage || 'ko');
+  var matched = normalizeLang(nav);
+  if (matched) return matched;
+  var primary = String(nav).toLowerCase().split('-')[0];
+  matched = normalizeLang(primary);
+  if (matched) return matched;
+  return primary === 'ko' ? 'ko' : 'en';
+}
 function setLang(l){
-  var lang = (l === 'en') ? 'en' : 'ko';
-  var ko = document.getElementById('doc-ko'), en = document.getElementById('doc-en');
-  if (!ko || !en) return;
-  ko.hidden = (lang !== 'ko');
-  en.hidden = (lang !== 'en');
-  var btnKo = document.getElementById('btn-ko'), btnEn = document.getElementById('btn-en');
-  if (btnKo) btnKo.setAttribute('aria-pressed', String(lang === 'ko'));
-  if (btnEn) btnEn.setAttribute('aria-pressed', String(lang === 'en'));
+  var lang = normalizeLang(l) || 'ko';
+  for (var i = 0; i < LANGS.length; i++) {
+    var code = LANGS[i];
+    var doc = document.getElementById('doc-' + code);
+    var btn = document.getElementById('btn-' + code);
+    if (doc) doc.hidden = code !== lang;
+    if (btn) btn.setAttribute('aria-pressed', String(code === lang));
+  }
   document.documentElement.lang = lang;
-  document.title = lang === 'ko'
-    ? 'Mofulo 개인정보처리방침 · Privacy Policy'
-    : 'Mofulo Privacy Policy · 개인정보처리방침';
+  if (TITLES[lang]) document.title = TITLES[lang];
   try { localStorage.setItem('mofulo_policy_lang', lang); } catch(e){}
   if (history.replaceState) {
-    try { history.replaceState(null, '', '#' + lang); } catch(e){}
+    try {
+      var url = new URL(location.href);
+      url.searchParams.set('lang', lang);
+      history.replaceState(null, '', url.pathname + url.search);
+    } catch(e){}
   }
 }
 (function(){
-  var l = null;
-  var h = (location.hash || '').replace('#', '').toLowerCase();
-  if (h === 'en' || h === 'ko') l = h;
-  if (!l) { try { l = localStorage.getItem('mofulo_policy_lang'); } catch(e){} }
-  if (!l) { l = (navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en'; }
-  setLang(l);
+  var stored = null;
+  try { stored = normalizeLang(localStorage.getItem('mofulo_policy_lang')); } catch(e){}
+  var q = normalizeLang(new URLSearchParams(location.search).get('lang'));
+  var h = normalizeLang((location.hash || '').replace('#',''));
+  setLang(q || h || stored || detectLang());
   window.addEventListener('hashchange', function(){
-    var nh = (location.hash || '').replace('#', '').toLowerCase();
-    if (nh === 'en' || nh === 'ko') setLang(nh);
+    var nh = normalizeLang((location.hash || '').replace('#',''));
+    if (nh) setLang(nh);
   });
 })();
 </script>
